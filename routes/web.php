@@ -33,6 +33,7 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('/admin/assets-type', AssetTypeController::class);
         Route::resource('/admin/assets', AssetController::class);
         Route::post('/admin/assets-type/{id}/archive',[AssetTypeController::class, 'archive'])->name('assets-type.archive');
+        Route::post('/admin/assets/{id}/archive',[AssetController::class, 'archive'])->name('assets.archive');
 
 
     });
@@ -43,6 +44,7 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('/pic/assets-type', AssetTypeController::class);
         Route::resource('/pic/assets', AssetController::class);
         Route::post('/pic/assets-type/{id}/archive',[AssetTypeController::class, 'archive'])->name('assets-type.archive');
+        Route::post('/pic/assets/{id}/archive',[AssetController::class, 'archive'])->name('assets.archive');
 
     });
 

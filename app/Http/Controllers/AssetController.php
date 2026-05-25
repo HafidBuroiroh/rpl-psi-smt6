@@ -79,9 +79,21 @@ class AssetController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Asset $asset)
+    public function show($id)
     {
-        //
+        $detaildata = Asset::with([
+            'assetType',
+            'creator'
+        ])->findOrFail($id);
+
+        $assettypes = AssetType::where('active', true)
+            ->orderByDesc('id')
+            ->get();
+
+        return view('asset.detail', compact(
+            'detaildata',
+            'assettypes'
+        ));
     }
 
     /**
@@ -95,16 +107,74 @@ class AssetController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Asset $asset)
+    public function update(Request $request, $id)
     {
-        //
+        $data = Asset::findOrFail($id);
+
+        $request->validate([
+            'name' => 'required',
+            'code_asset' => 'required|unique:assets,code_asset,' . $data->id,
+            'type_id' => 'required|exists:asset_types,id',
+            'purchase_price' => 'required|numeric',
+            'image_assets' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'description' => 'required',
+        ]);
+
+        $data->update([
+            'name' => $request->name,
+            'code_asset' => $request->code_asset,
+            'type_id' => $request->type_id,
+            'description' => $request->description,
+            'purchase_price' => $request->purchase_price,
+        ]);
+
+        if ($request->hasFile('image_assets')) {
+
+            if ($data->image_assets && file_exists(public_path('storage/' . $data->image_assets))) {
+
+                unlink(public_path('storage/' . $data->image_assets));
+            }
+
+            $file = $request->file('image_assets');
+
+            $extension = $file->getClientOriginalExtension();
+
+            $filename = $data->id . '.' . $extension;
+
+            $file->move(public_path('storage/assets'), $filename);
+
+            $data->update([
+                'image_assets' => 'assets/' . $filename
+            ]);
+        }
+
+        return redirect()
+            ->route($this->role() . '.assets.show', $data->id)
+            ->with('success', 'Asset updated successfully');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Asset $asset)
+    public function destroy($id)
     {
-        //
+        $data = Asset::findOrFail($id);
+
+        $data->delete();
+
+        return redirect()->route($this->role().'.assets.index')->with('success', 'Data deleted successfully');
+    }
+
+    public function archive($id)
+    {
+        $data = Asset::findOrFail($id);
+        // dd($data);
+
+        $data->update([
+            'active' => false
+        ]);
+
+        return redirect()->back()
+            ->with('success', 'Data archived successfully');
     }
 }
