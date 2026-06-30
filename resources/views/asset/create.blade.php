@@ -75,13 +75,13 @@
                             <div class="form-group">
 
                                 <label>
-                                    Asset Code
+                                    Asset Brand
                                 </label>
 
                                 <input type="text"
-                                       name="code_asset"
+                                       name="brand"
                                        class="form-control"
-                                       value="{{ old('code_asset') }}"
+                                       value="{{ old('brand') }}"
                                        required>
 
                             </div>
@@ -130,30 +130,16 @@
                             <div class="form-group">
 
                                 <label>
-                                    Purchase Price
+                                    Asset Image
                                 </label>
 
-                                <input type="number"
-                                       name="purchase_price"
-                                       class="form-control"
-                                       value="{{ old('purchase_price') }}"
-                                       required>
+                                <input type="file"
+                                    name="image_assets"
+                                    class="form-control">
 
                             </div>
-
+                            
                         </div>
-
-                    </div>
-
-                    <div class="form-group">
-
-                        <label>
-                            Asset Image
-                        </label>
-
-                        <input type="file"
-                               name="image_assets"
-                               class="form-control">
 
                     </div>
 

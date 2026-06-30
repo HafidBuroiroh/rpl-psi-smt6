@@ -6,6 +6,8 @@ use App\Models\Asset;
 use App\Models\AssetType;
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Models\AssetIncoming;
+use Illuminate\Support\Facades\DB;
 
 class AssetController extends Controller
 {
@@ -16,7 +18,7 @@ class AssetController extends Controller
      */
     public function index()
     {
-        $dataset = Asset::latest()->get();
+        $dataset = Asset::orderBy('active', 'desc')->latest()->get();
         return view('asset.index', compact('dataset'));
     }
 
@@ -25,7 +27,7 @@ class AssetController extends Controller
      */
     public function create()
     {
-        $assettypes = AssetType::all();
+        $assettypes = AssetType::where('active', true)->latest()->get();
         return view('asset.create', compact('assettypes'));
     }
 
@@ -36,23 +38,32 @@ class AssetController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'code_asset' => 'required|unique:assets,code_asset',
+            'brand' => 'required',
             'type_id' => 'required|exists:asset_types,id',
-            'purchase_price' => 'required|numeric',
             'image_assets' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             'description' => 'required',
         ]);
+        $lastAsset = Asset::orderByDesc('id')->first();
+
+        $nextNumber = 1;
+
+        if ($lastAsset) {
+            $lastNumber = (int) str_replace('IA-', '', $lastAsset->code_asset);
+            $nextNumber = $lastNumber + 1;
+        }
+
+        $codeAsset = 'IA-' . str_pad($nextNumber, 6, '0', STR_PAD_LEFT);
 
         $imagePath = null;
 
         $data = Asset::create([
             'name' => $request->name,
-            'code_asset' => $request->code_asset,
+            'brand' => $request->brand,
+            'code_asset' => $codeAsset,
             'type_id' => $request->type_id,
             'created_by' => auth()->id(),
             'image_assets' => $imagePath,
             'description' => $request->description,
-            'purchase_price' => $request->purchase_price,
             'active' => true,
         ]);
 
@@ -83,6 +94,9 @@ class AssetController extends Controller
     {
         $detaildata = Asset::with([
             'assetType',
+            'incoming',
+            'tag',
+            'receipt',
             'creator'
         ])->findOrFail($id);
 
@@ -115,7 +129,6 @@ class AssetController extends Controller
             'name' => 'required',
             'code_asset' => 'required|unique:assets,code_asset,' . $data->id,
             'type_id' => 'required|exists:asset_types,id',
-            'purchase_price' => 'required|numeric',
             'image_assets' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             'description' => 'required',
         ]);
@@ -125,7 +138,6 @@ class AssetController extends Controller
             'code_asset' => $request->code_asset,
             'type_id' => $request->type_id,
             'description' => $request->description,
-            'purchase_price' => $request->purchase_price,
         ]);
 
         if ($request->hasFile('image_assets')) {
@@ -176,5 +188,44 @@ class AssetController extends Controller
 
         return redirect()->back()
             ->with('success', 'Data archived successfully');
+    }
+
+    public function generateIncoming(Request $request, Asset $asset)
+    {
+        $request->validate([
+            'qty' => 'required|integer|min:1'
+        ]);
+
+        DB::transaction(function () use ($request, $asset) {
+
+            $incoming = AssetIncoming::create([
+                'name' => $this->generateIncomingCode(),
+                'asset_id' => $asset->id,
+                'vendor' => $request->vendor,
+                'qty' => $request->qty,
+                'cost' => $request->cost,
+                'active' => true,
+                'created_by' => auth()->id(),
+                'status' => 'draft',
+                'note' => 'Generate From Assets'
+            ]);
+
+        });
+
+        return redirect()->route($this->role() . '.incoming.index')->with('success', 'Incoming asset Generated successfully.');
+    }
+
+    private function generateIncomingCode()
+    {
+        $last = AssetIncoming::latest('id')->first();
+
+        $next = $last ? $last->id + 1 : 1;
+
+        return 'INC-' . str_pad(
+            $next,
+            4,
+            '0',
+            STR_PAD_LEFT
+        );
     }
 }

@@ -92,39 +92,33 @@
             </li>
 
             <li class="nav-item">
-              <a class="nav-link" data-bs-toggle="collapse" href="#warehouse" aria-expanded="false" aria-controls="warehouse">
-                <span class="menu-title">Warehouse</span>
+              <a class="nav-link" data-bs-toggle="collapse" href="#inventory" aria-expanded="false" aria-controls="inventory">
+                <span class="menu-title">Inventory</span>
                 <i class="menu-arrow"></i>
                 <i class="mdi mdi-domain"></i>
               </a>
-              <div class="collapse" id="warehouse">
+              <div class="collapse" id="inventory">
                 <ul class="nav flex-column sub-menu">
                   <li class="nav-item">
-                    <a class="nav-link" href="/admin/asset-type">Warehouse List</a>
+                    <a class="nav-link" href="/admin/incoming">Incoming Assets</a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link" href="/admin/assets">Incoming Assets</a>
+                    <a class="nav-link" href="/admin/receipt">Reecipt Assets</a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link" href="/admin/assets">Outgoing Assets</a>
-                  </li>
-                </ul>
-              </div>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" data-bs-toggle="collapse" href="#staff-req" aria-expanded="false" aria-controls="staff-req">
-                <span class="menu-title">Staff Request</span>
-                <i class="menu-arrow"></i>
-                <i class="mdi mdi-account-tie"></i>
-              </a>
-              <div class="collapse" id="staff-req">
-                <ul class="nav flex-column sub-menu">
-                  <li class="nav-item">
-                    <a class="nav-link" href="/admin/asset-type">Service Request List</a>
+                    <a class="nav-link" href="/admin/asset-tags">Asset Tag List</a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link" href="/admin/assets">Dispose Request List</a>
+                    <a class="nav-link" href="/admin/workplace">Work Team</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/admin/assignment">Assets Assignment</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/admin/service">Service Asset List</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/admin/dispose">Dispose Assets</a>
                   </li>
                 </ul>
               </div>
@@ -140,7 +134,14 @@
             <li class="nav-item">
               <a class="nav-link" href="/admin/users">
                 <span class="menu-title">User Setting</span>
-                <i class="mdi mdi-account-group"></i>
+                <i class="mdi mdi-account-group menu-icon"></i>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/logout">
+                <span class="menu-title">Logout</span>
+                <i class="mdi mdi-logout menu-icon"></i>
               </a>
             </li>
             @elseif (\Illuminate\Support\Facades\Auth::user()->role == 'pic')
@@ -170,7 +171,7 @@
               <div class="collapse" id="asset-list">
                 <ul class="nav flex-column sub-menu">
                   <li class="nav-item">
-                    <a class="nav-link" href="/pic/asset-type">Assets Type</a>
+                    <a class="nav-link" href="/pic/assets-type">Assets Type</a>
                   </li>
                   <li class="nav-item">
                     <a class="nav-link" href="/pic/assets">Assets List</a>
@@ -180,21 +181,103 @@
             </li>
 
             <li class="nav-item">
-              <a class="nav-link" data-bs-toggle="collapse" href="#warehouse" aria-expanded="false" aria-controls="warehouse">
-                <span class="menu-title">Warehouse</span>
+              <a class="nav-link" data-bs-toggle="collapse" href="#inventory" aria-expanded="false" aria-controls="inventory">
+                <span class="menu-title">Inventory</span>
                 <i class="menu-arrow"></i>
                 <i class="mdi mdi-domain"></i>
               </a>
-              <div class="collapse" id="warehouse">
+              <div class="collapse" id="inventory">
                 <ul class="nav flex-column sub-menu">
                   <li class="nav-item">
-                    <a class="nav-link" href="/pic/asset-type">Warehouse List</a>
+                    <a class="nav-link" href="/pic/incoming">Incoming Assets</a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link" href="/pic/assets">Incoming Assets</a>
+                    <a class="nav-link" href="/pic/receipt">Reecipt Assets</a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link" href="/pic/assets">Outgoing Assets</a>
+                    <a class="nav-link" href="/pic/asset-tags">Asset Tag List</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/pic/workplace">Work Team</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/pic/assignment">Assets Assignment</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/pic/service">Service Asset List</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/pic/dispose">Dispose Assets</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/pic/adjustment">
+                <span class="menu-title">Adjustment</span>
+                <i class="mdi mdi-swap-horizontal menu-icon"></i>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/logout">
+                <span class="menu-title">Logout</span>
+                <i class="mdi mdi-logout menu-icon"></i>
+              </a>
+            </li>
+            @elseif (\Illuminate\Support\Facades\Auth::user()->role == 'staff')
+            <li class="nav-item nav-profile">
+              <a href="#" class="nav-link">
+                <div class="nav-profile-text d-flex flex-column">
+                    <span class="font-weight-bold mb-2">Staff</span>
+                    <span class="text-secondary text-small">{{auth()->user()->name}}</span>
+                </div>
+                <i class="mdi mdi-bookmark-check text-success nav-profile-badge"></i>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/staff/dashboard">
+                <span class="menu-title">Dashboard</span>
+                <i class="mdi mdi-home menu-icon"></i>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" data-bs-toggle="collapse" href="#asset-list" aria-expanded="false" aria-controls="asset-list">
+                <span class="menu-title">Assets</span>
+                <i class="menu-arrow"></i>
+                <i class="mdi mdi-package-variant"></i>
+              </a>
+              <div class="collapse" id="asset-list">
+                <ul class="nav flex-column sub-menu">
+                  <li class="nav-item">
+                    <a class="nav-link" href="/staff/assets">Assets List</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" data-bs-toggle="collapse" href="#inventory" aria-expanded="false" aria-controls="inventory">
+                <span class="menu-title">Inventory</span>
+                <i class="menu-arrow"></i>
+                <i class="mdi mdi-domain"></i>
+              </a>
+              <div class="collapse" id="inventory">
+                <ul class="nav flex-column sub-menu">
+                  <li class="nav-item">
+                    <a class="nav-link" href="/asset/asset-tags">Asset Tag List</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/asset/assignment">Assets Assignment</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/asset/service">Service Asset List</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/asset/dispose">Dispose Assets</a>
                   </li>
                 </ul>
               </div>
@@ -209,10 +292,10 @@
               <div class="collapse" id="staff-req">
                 <ul class="nav flex-column sub-menu">
                   <li class="nav-item">
-                    <a class="nav-link" href="/pic/asset-type">Service Request List</a>
+                    <a class="nav-link" href="/staff/service-request">Service Request List</a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link" href="/pic/assets">Dispose Request List</a>
+                    <a class="nav-link" href="/staff/dispose-request">Dispose Request List</a>
                   </li>
                 </ul>
               </div>
@@ -222,6 +305,13 @@
               <a class="nav-link" href="/pic/adjustment">
                 <span class="menu-title">Adjustment</span>
                 <i class="mdi mdi-swap-horizontal menu-icon"></i>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/logout">
+                <span class="menu-title">Logout</span>
+                <i class="mdi mdi-logout menu-icon"></i>
               </a>
             </li>
             @endif
@@ -252,8 +342,7 @@
           <!-- partial:partials/_footer.html -->
           <footer class="footer">
             <div class="d-sm-flex justify-content-center justify-content-sm-between">
-              <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2023 <a href="https://www.bootstrapdash.com/" target="_blank">BootstrapDash</a>. All rights reserved.</span>
-              <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center">Hand-crafted & made with <i class="mdi mdi-heart text-danger"></i></span>
+              <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2026 Hafid, Andi, Wahyu, Wahyudhya, Syabid. All rights reserved.</span>
             </div>
           </footer>
           <!-- partial -->

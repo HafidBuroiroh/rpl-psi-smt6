@@ -14,12 +14,12 @@ return new class extends Migration
         Schema::create('assets', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('code_asset');
+            $table->string('code_asset')->unique();
+            $table->string('brand');
             $table->unsignedBigInteger('type_id');
             $table->unsignedBigInteger('created_by');
-            $table->string('image_assets');
+            $table->string('image_assets')->nullable();
             $table->text('description');
-            $table->float('purchase_price');
             $table->boolean('active')->default(true);
             $table->timestamps();
 

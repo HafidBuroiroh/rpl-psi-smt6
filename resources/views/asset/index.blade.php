@@ -14,11 +14,12 @@
                 Assets
             </h4>
 
-            <a href="{{ route(auth()->user()->role . '.assets.create') }}"
-               class="btn btn-gradient-primary btn-sm">
-
-                Create
-            </a>
+            @if(auth()->user()->role != 'staff')
+                <a href="{{ route(auth()->user()->role . '.assets.create') }}"
+                class="btn btn-gradient-primary btn-sm">
+                    Create
+                </a>
+            @endif
 
         </div>
 
@@ -111,12 +112,12 @@
                     <div class="mb-2">
 
                         <small class="text-muted d-block">
-                            Purchase Price
+                            Brand
                         </small>
 
                         <span>
 
-                            Rp {{ number_format($data->purchase_price, 0, ',', '.') }}
+                            {{ $data->brand }}
 
                         </span>
 
