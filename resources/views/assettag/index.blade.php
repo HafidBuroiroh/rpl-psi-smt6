@@ -24,11 +24,13 @@
                         <th>Tag Name</th>
                         <th>Asset</th>
                         <th>Status</th>
+                        <th>Recommendation</th>
+                        <th>Score</th>
+                        <th>Asset Age</th>
                         <th>Used By</th>
                         <th>Incoming Source</th>
-                        <th>Last Assigned</th>
-                        <th>Assign Count</th>
-                        <th>Service Count</th>
+                        <th>Assign</th>
+                        <th>Service</th>
                         <th>Created At</th>
                     </tr>
                 </thead>
@@ -38,9 +40,9 @@
                     @forelse($dataset as $index => $data)
 
                         <tr style="cursor:pointer;"
-                            onclick="window.location='{{ route(auth()->user()->role . '.asset-tags.show', $data->id) }}'">
+                            onclick="window.location='{{ route(auth()->user()->role.'.asset-tags.show',$data->id) }}'">
 
-                            <td>{{ $index + 1 }}</td>
+                            <td>{{ $index+1 }}</td>
 
                             <td>
                                 <strong>{{ $data->name }}</strong>
@@ -49,41 +51,124 @@
                             <td>{{ $data->asset->name ?? '-' }}</td>
 
                             <td>
-                                @if($data->status == 'available')
-                                    <span class="badge bg-success">Available</span>
 
-                                @elseif($data->status == 'assign')
-                                    <span class="badge bg-warning">Assigned</span>
+                                @switch($data->status)
 
-                                @elseif($data->status == 'in_service')
-                                    <span class="badge bg-info">In Service</span>
+                                    @case('available')
+                                        <span class="badge bg-success">Available</span>
+                                    @break
 
-                                @else
-                                    <span class="badge bg-danger">Dispose</span>
-                                @endif
+                                    @case('assign')
+                                        <span class="badge bg-primary">Assigned</span>
+                                    @break
+
+                                    @case('in_service')
+                                        <span class="badge bg-warning">In Service</span>
+                                    @break
+
+                                    @default
+                                        <span class="badge bg-danger">Dispose</span>
+
+                                @endswitch
+
                             </td>
 
-                            <td>{{ $data->assetAssignments->first()->workplace->name ?? '-' }}</td>
+                            <td>
+
+                                @switch($data->recommendation)
+
+                                    @case('sangat_layak')
+                                        <span class="badge bg-success">
+                                            Sangat Layak
+                                        </span>
+                                    @break
+
+                                    @case('layak')
+                                        <span class="badge bg-primary">
+                                            Layak
+                                        </span>
+                                    @break
+
+                                    @case('butuh_penggantian')
+                                        <span class="badge bg-warning text-dark">
+                                            Butuh Penggantian
+                                        </span>
+                                    @break
+
+                                    @default
+                                        <span class="badge bg-danger">
+                                            Dispose
+                                        </span>
+
+                                @endswitch
+
+                            </td>
 
                             <td>
-                                @if($data->incoming)
-                                    {{ $data->incoming->name }}
-                                @elseif($data->adjustment)
-                                    {{ $data->adjustment->name }}
+
+                                <strong>
+
+                                    {{ number_format($data->decision_score,1) }}
+
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                @if($data->purchase_date)
+
+                                    {{ \Carbon\Carbon::parse($data->purchase_date)->diffInYears(now()) }} Tahun
+
                                 @else
+
                                     -
+
                                 @endif
+
                             </td>
 
                             <td>
-                                {{ $data->last_assigned_date ?? '-' }}
+
+                                {{ $data->assetAssignments->first()->workplace->name ?? '-' }}
+
                             </td>
-                            
-                            <td>{{ $data->assign_count }}</td>
 
-                            <td>{{ $data->service_count }}</td>
+                            <td>
 
-                            <td>{{ $data->created_at->format('Y-m-d H:i') }}</td>
+                                @if($data->incoming)
+
+                                    {{ $data->incoming->name }}
+
+                                @elseif($data->adjustment)
+
+                                    {{ $data->adjustment->name }}
+
+                                @else
+
+                                    -
+
+                                @endif
+
+                            </td>
+
+                            <td>
+
+                                {{ $data->assign_count }}
+
+                            </td>
+
+                            <td>
+
+                                {{ $data->service_count }}
+
+                            </td>
+
+                            <td>
+
+                                {{ $data->created_at->format('d M Y') }}
+
+                            </td>
 
                         </tr>
 

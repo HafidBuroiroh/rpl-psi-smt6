@@ -77,12 +77,16 @@ return new class extends Migration
             $table->unsignedBigInteger('adjustment_source_id')->nullable();
             $table->enum('status', ['available', 'assign', 'in_service', 'dispose']);
             $table->unsignedBigInteger('incoming_source')->nullable();
+            $table->date('purchase_date')->nullable();
             $table->dateTime('last_assigned_date')->nullable();
             $table->dateTime('last_return_date')->nullable();
             $table->dateTime('last_service_date')->nullable();
             $table->integer('service_count')->default(0);
             $table->integer('assign_count')->default(0);
             $table->dateTime('disposed_at')->nullable();
+            $table->decimal('decision_score', 5, 2)->default(0);
+            $table->enum('recommendation', ['sangat_layak', 'layak', 'butuh_penggantian', 'dispose'])->default('layak');
+            $table->dateTime('evaluation_date')->nullable();
             $table->boolean('active')->default(true);
             $table->timestamps();
 

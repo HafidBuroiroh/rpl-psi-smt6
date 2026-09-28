@@ -90,13 +90,18 @@ class ReceiptAssetController extends Controller
 
             $sequence = str_pad($lastTag + $i, 4, '0', STR_PAD_LEFT);
 
-            AssetTag::create([
+            $tag = AssetTag::create([
                 'name' => $prefix . '/' . $sequence,
                 'asset_id' => $asset->id,
                 'status' => 'available',
                 'incoming_source' => $receipt->incoming_id,
-                'active' => true
+                'purchase_date' => now()->toDateString(),
+                'decision_score' => 0,
+                'recommendation' => 'layak',
+                'active' => true,
             ]);
+
+            $this->calculateDecision($tag);
         }
 
         return redirect()->back()->with('success', 'Receipt berhasil di-confirm.');
@@ -156,5 +161,83 @@ class ReceiptAssetController extends Controller
     public function destroy(ReceiptAsset $receiptAsset)
     {
         //
+    }
+
+    private function calculateDecision($tag)
+    {
+        if ($tag->status == 'dispose') {
+
+            $tag->update([
+                'decision_score' => 0,
+                'recommendation' => 'dispose',
+                'evaluation_date' => now(),
+            ]);
+
+            return;
+        }
+
+        $score = 0;
+
+        // Asset Age (40)
+        $age = $tag->purchase_date
+            ? \Carbon\Carbon::parse($tag->purchase_date)->diffInYears(now())
+            : 0;
+
+        if ($age <= 2) {
+            $score += 40;
+        } elseif ($age <= 5) {
+            $score += 30;
+        } elseif ($age <= 7) {
+            $score += 15;
+        }
+
+        // Service Count (25)
+        if ($tag->service_count == 0) {
+            $score += 25;
+        } elseif ($tag->service_count == 1) {
+            $score += 20;
+        } elseif ($tag->service_count == 2) {
+            $score += 15;
+        } elseif ($tag->service_count == 3) {
+            $score += 10;
+        }
+
+        // Assignment Count (20)
+        if ($tag->assign_count <= 10) {
+            $score += 20;
+        } elseif ($tag->assign_count <= 20) {
+            $score += 15;
+        } elseif ($tag->assign_count <= 30) {
+            $score += 10;
+        }
+
+        // Total Service Cost (15)
+        $totalCost = \App\Models\AssetService::where('asset_tag_id', $tag->id)
+            ->where('status', 'done_service')
+            ->sum('cost_service');
+
+        if ($totalCost == 0) {
+            $score += 15;
+        } elseif ($totalCost < 5000000) {
+            $score += 10;
+        } elseif ($totalCost <= 10000000) {
+            $score += 5;
+        }
+
+        if ($score >= 85) {
+            $recommendation = 'sangat_layak';
+        } elseif ($score >= 70) {
+            $recommendation = 'layak';
+        } elseif ($score >= 40) {
+            $recommendation = 'butuh_penggantian';
+        } else {
+            $recommendation = 'dispose';
+        }
+
+        $tag->update([
+            'decision_score' => $score,
+            'recommendation' => $recommendation,
+            'evaluation_date' => now(),
+        ]);
     }
 }

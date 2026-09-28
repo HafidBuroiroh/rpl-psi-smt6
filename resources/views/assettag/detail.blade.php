@@ -17,46 +17,55 @@
                     <h4 class="card-title mb-0">
                         Detail Asset Tag
                     </h4>
-                    
+
                     <div class="d-flex gap-2 mt-3">
-                        @if(!in_array($detaildata->status, ['in_service', 'dispose']))
-                            <button type="button"
-                                    class="btn btn-warning btn-sm"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#serviceModal">
-                                Send to Service
+
+                        @if(!in_array($detaildata->status,['dispose','in_service']))
+
+                            <button
+                                class="btn btn-warning btn-sm"
+                                data-bs-toggle="modal"
+                                data-bs-target="#serviceModal">
+
+                                Send To Service
+
                             </button>
 
-                            <button type="button"
-                                    class="btn btn-danger btn-sm"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#disposeModal">
+                            <button
+                                class="btn btn-danger btn-sm"
+                                data-bs-toggle="modal"
+                                data-bs-target="#disposeModal">
+
                                 Dispose Asset
+
                             </button>
 
                         @endif
 
-                        <a href="{{ route(auth()->user()->role . '.asset-tags.index') }}"
-                        class="btn btn-secondary btn-sm">
+                        <a
+                            href="{{ route(auth()->user()->role.'.asset-tags.index') }}"
+                            class="btn btn-secondary btn-sm">
+
                             Back
+
                         </a>
 
                     </div>
 
                 </div>
 
-                {{-- MAIN FORM --}}
                 <div class="row">
 
                     <div class="col-md-6">
 
-                        <div class="form-group mb-3">
+                        <div class="mb-3">
 
                             <label>Tag Name</label>
-                            <input type="text"
-                                   class="form-control"
-                                   value="{{ $detaildata->name }}"
-                                   readonly>
+
+                            <input
+                                class="form-control"
+                                readonly
+                                value="{{ $detaildata->name }}">
 
                         </div>
 
@@ -64,23 +73,51 @@
 
                     <div class="col-md-6">
 
-                        <div class="form-group mb-3">
+                        <label>Status</label>
 
-                            <label>Status</label>
-                            <div>
-                                @if($detaildata->status == 'available')
-                                    <span class="badge bg-success p-2">Available</span>
+                        <div>
 
-                                @elseif($detaildata->status == 'assign')
-                                    <span class="badge bg-info p-2">Assigned</span>
+                            @switch($detaildata->status)
 
-                                @elseif($detaildata->status == 'in_service')
-                                    <span class="badge bg-warning p-2">In Service</span>
+                                @case('available')
 
-                                @else
-                                    <span class="badge bg-danger p-2">Dispose</span>
-                                @endif
-                            </div>
+                                    <span class="badge bg-success p-2">
+
+                                        Available
+
+                                    </span>
+
+                                @break
+
+                                @case('assign')
+
+                                    <span class="badge bg-primary p-2">
+
+                                        Assigned
+
+                                    </span>
+
+                                @break
+
+                                @case('in_service')
+
+                                    <span class="badge bg-warning p-2">
+
+                                        In Service
+
+                                    </span>
+
+                                @break
+
+                                @default
+
+                                    <span class="badge bg-danger p-2">
+
+                                        Dispose
+
+                                    </span>
+
+                            @endswitch
 
                         </div>
 
@@ -92,13 +129,14 @@
 
                     <div class="col-md-6">
 
-                        <div class="form-group mb-3">
+                        <div class="mb-3">
 
-                            <label>Asset</label>
-                            <input type="text"
-                                   class="form-control"
-                                   value="{{ $detaildata->asset->name ?? '-' }}"
-                                   readonly>
+                            <label>Asset Name</label>
+
+                            <input
+                                class="form-control"
+                                readonly
+                                value="{{ $detaildata->asset->name ?? '-' }}">
 
                         </div>
 
@@ -106,13 +144,14 @@
 
                     <div class="col-md-6">
 
-                        <div class="form-group mb-3">
+                        <div class="mb-3">
 
-                            <label>Code Asset</label>
-                            <input type="text"
-                                   class="form-control"
-                                   value="{{ $detaildata->asset->code_asset ?? '-' }}"
-                                   readonly>
+                            <label>Asset Code</label>
+
+                            <input
+                                class="form-control"
+                                readonly
+                                value="{{ $detaildata->asset->code_asset ?? '-' }}">
 
                         </div>
 
@@ -124,13 +163,29 @@
 
                     <div class="col-md-6">
 
-                        <div class="form-group mb-3">
+                        <div class="mb-3">
 
                             <label>Incoming Source</label>
-                            <input type="text"
-                                   class="form-control"
-                                   value="{{ $detaildata->incoming->name ?? '-' }}"
-                                   readonly>
+
+                            <input
+                                class="form-control"
+                                readonly
+                                value="{{ $detaildata->incoming->name ?? '-' }}">
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
+
+                            <label>Purchase Date</label>
+
+                            <input
+                                class="form-control"
+                                readonly
+                                value="{{ $detaildata->purchase_date ?? '-' }}">
 
                         </div>
 
@@ -142,13 +197,47 @@
 
                     <div class="col-md-6">
 
-                        <div class="form-group mb-3">
+                        <div class="mb-3">
+
+                            <label>Asset Age</label>
+
+                            <input
+                                class="form-control"
+                                readonly
+                                value="{{ $assetAge !== null ? $assetAge.' Years' : '-' }}">
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
+
+                            <label>Assignment Count</label>
+
+                            <input
+                                class="form-control"
+                                readonly
+                                value="{{ $detaildata->assign_count }}">
+
+                        </div>
+
+                    </div>
+
+                </div>
+                                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
 
                             <label>Last Assigned Date</label>
-                            <input type="text"
-                                   class="form-control"
-                                   value="{{ $detaildata->last_assigned_date ?? '-' }}"
-                                   readonly>
+
+                            <input
+                                class="form-control"
+                                readonly
+                                value="{{ $detaildata->last_assigned_date ?? '-' }}">
 
                         </div>
 
@@ -156,31 +245,33 @@
 
                     <div class="col-md-6">
 
-                        <div class="form-group mb-3">
+                        <div class="mb-3">
+
+                            <label>Last Return Date</label>
+
+                            <input
+                                class="form-control"
+                                readonly
+                                value="{{ $detaildata->last_return_date ?? '-' }}">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
 
                             <label>Last Service Date</label>
-                            <input type="text"
-                                   class="form-control"
-                                   value="{{ $detaildata->last_service_date ?? '-' }}"
-                                   readonly>
 
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-6">
-
-                        <div class="form-group mb-3">
-
-                            <label>Service Count</label>
-                            <input type="text"
-                                   class="form-control"
-                                   value="{{ $detaildata->service_count }}"
-                                   readonly>
+                            <input
+                                class="form-control"
+                                readonly
+                                value="{{ $detaildata->last_service_date ?? '-' }}">
 
                         </div>
 
@@ -188,13 +279,14 @@
 
                     <div class="col-md-6">
 
-                        <div class="form-group mb-3">
+                        <div class="mb-3">
 
                             <label>Disposed At</label>
-                            <input type="text"
-                                   class="form-control"
-                                   value="{{ $detaildata->disposed_at ?? '-' }}"
-                                   readonly>
+
+                            <input
+                                class="form-control"
+                                readonly
+                                value="{{ $detaildata->disposed_at ?? '-' }}">
 
                         </div>
 
@@ -206,16 +298,14 @@
 
                     <div class="col-md-6">
 
-                        <div class="form-group mb-3">
+                        <div class="mb-3">
 
-                            <label>Active</label>
-                            <div>
-                                @if($detaildata->active)
-                                    <span class="badge bg-success p-2">Active</span>
-                                @else
-                                    <span class="badge bg-danger p-2">Inactive</span>
-                                @endif
-                            </div>
+                            <label>Service Count</label>
+
+                            <input
+                                class="form-control"
+                                readonly
+                                value="{{ $detaildata->service_count }}">
 
                         </div>
 
@@ -223,13 +313,184 @@
 
                     <div class="col-md-6">
 
-                        <div class="form-group mb-3">
+                        <div class="mb-3">
+
+                            <label>Decision Score</label>
+
+                            <input
+                                class="form-control fw-bold"
+                                readonly
+                                value="{{ number_format($detaildata->decision_score,2) }}">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <h5 class="mb-3">
+
+                    Decision Support System
+
+                </h5>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <label>Recommendation</label>
+
+                        <div>
+
+                            @switch($detaildata->recommendation)
+
+                                @case('sangat_layak')
+
+                                    <span class="badge bg-success p-2">
+
+                                        Sangat Layak
+
+                                    </span>
+
+                                @break
+
+                                @case('layak')
+
+                                    <span class="badge bg-primary p-2">
+
+                                        Layak
+
+                                    </span>
+
+                                @break
+
+                                @case('butuh_penggantian')
+
+                                    <span class="badge bg-warning text-dark p-2">
+
+                                        Butuh Penggantian
+
+                                    </span>
+
+                                @break
+
+                                @default
+
+                                    <span class="badge bg-danger p-2">
+
+                                        Dispose
+
+                                    </span>
+
+                            @endswitch
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
+
+                            <label>Last Evaluation</label>
+
+                            <input
+                                class="form-control"
+                                readonly
+                                value="{{ $detaildata->evaluation_date ?? '-' }}">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="mb-2">
+
+                        Asset Health Score
+
+                    </label>
+
+                    <div class="progress" style="height:28px;">
+
+                        <div
+
+                            class="progress-bar
+
+                            @if($detaildata->decision_score>=85)
+
+                                bg-success
+
+                            @elseif($detaildata->decision_score>=70)
+
+                                bg-primary
+
+                            @elseif($detaildata->decision_score>=40)
+
+                                bg-warning
+
+                            @else
+
+                                bg-danger
+
+                            @endif"
+
+                            role="progressbar"
+
+                            style="width: {{ $detaildata->decision_score }}%;">
+
+                            {{ number_format($detaildata->decision_score,1) }}%
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <label>Active</label>
+
+                        <div>
+
+                            @if($detaildata->active)
+
+                                <span class="badge bg-success p-2">
+
+                                    Active
+
+                                </span>
+
+                            @else
+
+                                <span class="badge bg-danger p-2">
+
+                                    Inactive
+
+                                </span>
+
+                            @endif
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
 
                             <label>Created At</label>
-                            <input type="text"
-                                   class="form-control"
-                                   value="{{ $detaildata->created_at->format('Y-m-d H:i:s') }}"
-                                   readonly>
+
+                            <input
+                                class="form-control"
+                                readonly
+                                value="{{ $detaildata->created_at->format('d M Y H:i') }}">
 
                         </div>
 
@@ -245,92 +506,4 @@
 
 </div>
 
-<div class="modal fade" id="serviceModal" tabindex="-1">
-    <div class="modal-dialog">
-
-        <form method="POST"
-              enctype="multipart/form-data"
-              action="{{ route(auth()->user()->role . '.asset-tags.service', $detaildata->id) }}">
-
-            @csrf
-
-            <div class="modal-content">
-
-                <div class="modal-header">
-                    <h5 class="modal-title">Send To Service</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-
-                <div class="modal-body">
-
-                    <div class="mb-3">
-                        <label>Reason</label>
-                        <textarea name="reason" class="form-control" required></textarea>
-                    </div>
-
-                    <div class="mb-3">
-                        <label>Cost</label>
-                        <input type="number" name="cost_service" class="form-control">
-                    </div>
-
-                    <div class="mb-3">
-                        <label>Condition Asset</label>
-                        <input type="file" name="condition_asset" class="form-control" accept="image/*">
-                    </div>
-
-                </div>
-
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-                    <button class="btn btn-warning">Send</button>
-                </div>
-
-            </div>
-
-        </form>
-
-    </div>
-</div>
-
-<div class="modal fade" id="disposeModal" tabindex="-1">
-    <div class="modal-dialog">
-
-        <form method="POST"
-              enctype="multipart/form-data"
-              action="{{ route(auth()->user()->role . '.asset-tags.dispose', $detaildata->id) }}">
-
-            @csrf
-
-            <div class="modal-content">
-
-                <div class="modal-header">
-                    <h5 class="modal-title">Dispose Asset</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-
-                <div class="modal-body">
-
-                    <div class="mb-3">
-                        <label>Reason</label>
-                        <textarea name="reason" class="form-control" required></textarea>
-                    </div>
-
-                    <div class="mb-3">
-                        <label>Condition Asset</label>
-                        <input type="file" name="condition_asset" class="form-control" accept="image/*">
-                    </div>
-
-                </div>
-
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-                    <button class="btn btn-danger">Dispose</button>
-                </div>
-
-            </div>
-
-        </form>
-
-    </div>
-</div>
 @endsection

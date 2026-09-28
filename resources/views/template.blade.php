@@ -20,7 +20,7 @@
     <!-- Layout styles -->
     <link rel="stylesheet" href="{{asset('template/dist/assets/css/style.css')}}">
     <!-- End layout styles -->
-    <link rel="shortcut icon" href="{{asset('logo_sembagi.jpg')}}" />
+    <link rel="shortcut icon" href="{{asset('logo_sembagi_old.jpg')}}" />
   </head>
   <body>
     <div class="container-scroller">
@@ -28,10 +28,10 @@
       <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
         <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
             @if (\Illuminate\Support\Facades\Auth::user()->role == 'admin')
-                <a class="navbar-brand" href="/admin/dashboard"><img src="{{asset('logo_sembagi.jpg')}}" alt="logo" /></a>
+                <a class="navbar-brand" href="/admin/dashboard"><img src="{{asset('logo_sembagi.png')}}" alt="logo" /></a>
             @endif
             @if (\Illuminate\Support\Facades\Auth::user()->role == 'pic')
-                <a class="navbar-brand" href="/pic/dashboard"><img src="{{asset('logo_sembagi.jpg')}}" alt="logo" /></a>
+                <a class="navbar-brand" href="/pic/dashboard"><img src="{{asset('logo_sembagi.png')}}" alt="logo" /></a>
             @endif
         </div>
         <div class="navbar-menu-wrapper d-flex align-items-stretch">
